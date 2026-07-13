@@ -3,7 +3,7 @@ import { SeveritySpark, Eyebrow } from "@/components/ui";
 
 export default function Home() {
   return (
-    <main className="bg-grid">
+    <main className="">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2 font-display text-lg font-semibold">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-soft text-brand">

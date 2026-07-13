@@ -36,7 +36,7 @@ export default async function DashboardLayout({
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 bg-grid">
+      <main className="min-w-0 flex-1">
         <div className="mx-auto max-w-6xl px-6 py-8">{children}</div>
       </main>
     </div>
