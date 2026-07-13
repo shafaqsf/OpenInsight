@@ -36,6 +36,55 @@ export interface BugRow {
   created_at: string;
 }
 
+export interface ChatRow {
+  id: string;
+  title: string;
+  pinned: boolean;
+  archived: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChatMessageRow {
+  id: number;
+  chat_id: string;
+  role: "user" | "assistant" | "system" | "tool";
+  parts: unknown;
+  created_at: string;
+}
+
+export async function getChats(includeArchived = false): Promise<ChatRow[]> {
+  const supabase = await createClient();
+  let q = supabase
+    .from("chats")
+    .select("id,title,pinned,archived,created_at,updated_at")
+    .order("pinned", { ascending: false })
+    .order("updated_at", { ascending: false });
+  if (!includeArchived) q = q.eq("archived", false);
+  const { data } = await q;
+  return (data as ChatRow[]) ?? [];
+}
+
+export async function getChat(id: string): Promise<ChatRow | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("chats")
+    .select("id,title,pinned,archived,created_at,updated_at")
+    .eq("id", id)
+    .maybeSingle();
+  return (data as ChatRow) ?? null;
+}
+
+export async function getChatMessages(chatId: string): Promise<ChatMessageRow[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("chat_messages")
+    .select("id,chat_id,role,parts,created_at")
+    .eq("chat_id", chatId)
+    .order("created_at", { ascending: true });
+  return (data as ChatMessageRow[]) ?? [];
+}
+
 export async function getProjects(): Promise<ProjectRow[]> {
   const supabase = await createClient();
   const { data } = await supabase
@@ -55,15 +104,20 @@ export async function getProject(id: string): Promise<ProjectRow | null> {
   return (data as ProjectRow) ?? null;
 }
 
-export async function getSessions(limit = 100): Promise<SessionRow[]> {
+export async function getSessions(
+  limit = 100,
+  projectId?: string,
+): Promise<SessionRow[]> {
   const supabase = await createClient();
-  const { data } = await supabase
+  let q = supabase
     .from("sessions")
     .select(
       "id,project_id,visitor_id,user_agent,started_at,duration_ms,event_count,severity",
     )
     .order("started_at", { ascending: false })
     .limit(limit);
+  if (projectId) q = q.eq("project_id", projectId);
+  const { data } = await q;
   return (data as SessionRow[]) ?? [];
 }
 
@@ -103,6 +157,34 @@ export async function getBugs(
   if (status) q = q.eq("status", status);
   const { data } = await q;
   return (data as BugRow[]) ?? [];
+}
+
+export interface ProjectStats {
+  sessionCount: number;
+  bugCounts: Record<Exclude<Severity, "none">, number>;
+}
+
+/** Aggregate counts for a project, used by the chat copilot's getProjectStats tool. */
+export async function getProjectStats(projectId: string): Promise<ProjectStats> {
+  const supabase = await createClient();
+  const [{ count: sessionCount }, { data: bugs }] = await Promise.all([
+    supabase
+      .from("sessions")
+      .select("id", { count: "exact", head: true })
+      .eq("project_id", projectId),
+    supabase.from("bug_reports").select("severity").eq("project_id", projectId),
+  ]);
+
+  const bugCounts = { high: 0, medium: 0, low: 0 } as Record<
+    Exclude<Severity, "none">,
+    number
+  >;
+  for (const b of bugs ?? []) {
+    const sev = (b as { severity: Exclude<Severity, "none"> }).severity;
+    bugCounts[sev] = (bugCounts[sev] ?? 0) + 1;
+  }
+
+  return { sessionCount: sessionCount ?? 0, bugCounts };
 }
 
 /** Full-text-ish search over bug title/detail, used by the chat copilot and global search. */
