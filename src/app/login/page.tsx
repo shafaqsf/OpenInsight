@@ -2,7 +2,6 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -56,15 +55,12 @@ function LoginInner() {
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-sm">
-        <Link
-          href="/"
-          className="mb-8 flex items-center gap-2 font-display text-lg font-semibold"
-        >
+        <div className="mb-8 flex items-center gap-2 font-display text-lg font-semibold">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-soft text-brand">
             ◎
           </span>
           OpenInsight
-        </Link>
+        </div>
 
         <div className="rounded-[var(--radius)] border border-line bg-panel p-6">
           <h1 className="font-display text-xl font-semibold">
