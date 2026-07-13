@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # OpenInsight — Working Agreement
 
 OpenInsight is an open-source, AI-powered session replay + bug detection platform:
