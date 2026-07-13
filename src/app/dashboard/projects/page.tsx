@@ -17,9 +17,9 @@ export default async function ProjectsPage() {
             name="name"
             required
             placeholder="e.g. Acme Checkout"
-            className="flex-1 rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-accent"
+            className="flex-1 rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-brand"
           />
-          <button className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-ink hover:opacity-90">
+          <button className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-fg hover:opacity-90">
             Create
           </button>
         </form>

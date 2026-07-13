@@ -39,8 +39,8 @@ export default async function SessionsPage() {
                     {s.visitor_id ?? "anonymous"} · {s.user_agent?.slice(0, 48) ?? "unknown UA"}
                   </div>
                 </div>
-                <span className="font-mono text-sm text-muted">{s.event_count}</span>
-                <span className="font-mono text-sm text-muted">
+                <span className="font-mono text-sm text-dim">{s.event_count}</span>
+                <span className="font-mono text-sm text-dim">
                   {formatDuration(s.duration_ms)}
                 </span>
                 <span className="w-16 text-right text-xs text-faint">

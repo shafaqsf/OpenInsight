@@ -20,8 +20,8 @@ export default async function CaptureTestPage() {
     return (
       <main className="mx-auto max-w-xl p-10 text-center">
         <h1 className="font-display text-xl">No project yet</h1>
-        <p className="mt-2 text-sm text-muted">
-          <Link href="/dashboard/projects" className="text-accent">
+        <p className="mt-2 text-sm text-dim">
+          <Link href="/dashboard/projects" className="text-brand">
             Create a project
           </Link>{" "}
           first, then come back to this page.

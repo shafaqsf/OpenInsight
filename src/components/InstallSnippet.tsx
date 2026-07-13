@@ -12,7 +12,7 @@ export function InstallSnippet({ projectKey }: { projectKey: string }) {
     <div className="space-y-3">
       <CopyField label="Project key" value={projectKey} />
       <div>
-        <div className="mb-1.5 text-xs uppercase tracking-wider text-muted">
+        <div className="mb-1.5 text-xs uppercase tracking-wider text-dim">
           Install snippet — paste before &lt;/body&gt;
         </div>
         <CopyField value={snippet} />

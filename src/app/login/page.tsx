@@ -60,7 +60,7 @@ function LoginInner() {
           href="/"
           className="mb-8 flex items-center gap-2 font-display text-lg font-semibold"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-accent-soft text-accent">
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-soft text-brand">
             ◎
           </span>
           OpenInsight
@@ -70,7 +70,7 @@ function LoginInner() {
           <h1 className="font-display text-xl font-semibold">
             {mode === "signin" ? "Sign in" : "Create your account"}
           </h1>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-sm text-dim">
             {mode === "signin"
               ? "Welcome back to your instrument panel."
               : "Start watching sessions in minutes."}
@@ -83,7 +83,7 @@ function LoginInner() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-accent"
+              className="w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-brand"
             />
             <input
               type="password"
@@ -92,7 +92,7 @@ function LoginInner() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-accent"
+              className="w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-brand"
             />
 
             {error && <p className="text-sm text-sev-high">{error}</p>}
@@ -101,7 +101,7 @@ function LoginInner() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="w-full rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-fg transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {busy
                 ? "…"
@@ -113,7 +113,7 @@ function LoginInner() {
 
           <button
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="mt-4 text-sm text-muted hover:text-fg"
+            className="mt-4 text-sm text-dim hover:text-fg"
           >
             {mode === "signin"
               ? "No account? Create one"

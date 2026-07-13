@@ -24,9 +24,9 @@ export function SessionDetail({
         <SeveritySpark severity={session.severity} count={session.event_count} />
         <div>
           <h1 className="font-display text-2xl font-semibold">
-            Session <span className="font-mono text-muted">{session.id.slice(0, 8)}</span>
+            Session <span className="font-mono text-dim">{session.id.slice(0, 8)}</span>
           </h1>
-          <p className="text-sm text-muted">
+          <p className="text-sm text-dim">
             {session.visitor_id ?? "anonymous"} · {session.event_count} events ·{" "}
             {formatDuration(session.duration_ms)}
           </p>
@@ -45,13 +45,13 @@ export function SessionDetail({
           <Eyebrow>Detected issues</Eyebrow>
           <div className="mt-4 space-y-2">
             {bugs.length === 0 && (
-              <p className="text-sm text-muted">Clean session — nothing flagged.</p>
+              <p className="text-sm text-dim">Clean session — nothing flagged.</p>
             )}
             {bugs.map((b) => (
               <button
                 key={b.id}
                 onClick={() => setSeekTo(b.timestamp_ms)}
-                className="w-full rounded-lg border border-line bg-panel-2 p-3 text-left transition-colors hover:border-accent"
+                className="w-full rounded-lg border border-line bg-panel-2 p-3 text-left transition-colors hover:border-brand"
               >
                 <div className="flex items-center gap-2">
                   <span className={`h-1.5 w-1.5 rounded-full ${severityMeta[b.severity].dot}`} />
@@ -60,8 +60,8 @@ export function SessionDetail({
                     {issueKindLabel[b.kind] ?? b.kind}
                   </span>
                 </div>
-                <div className="mt-1 font-mono text-xs text-muted">{b.detail}</div>
-                <div className="mt-1 text-[11px] text-accent">Jump to moment →</div>
+                <div className="mt-1 font-mono text-xs text-dim">{b.detail}</div>
+                <div className="mt-1 text-[11px] text-brand">Jump to moment →</div>
               </button>
             ))}
           </div>

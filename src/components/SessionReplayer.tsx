@@ -60,7 +60,7 @@ export function SessionReplayer({
 
   if (error) {
     return (
-      <div className="grid aspect-video place-items-center rounded-lg border border-line bg-ink text-sm text-muted">
+      <div className="grid aspect-video place-items-center rounded-lg border border-line bg-ink text-sm text-dim">
         {error}
       </div>
     );
@@ -76,21 +76,21 @@ export function SessionReplayer({
         <button
           onClick={() => replayerRef.current?.play()}
           disabled={!ready}
-          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-accent disabled:opacity-40"
+          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-brand disabled:opacity-40"
         >
           Play
         </button>
         <button
           onClick={() => replayerRef.current?.pause()}
           disabled={!ready}
-          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-accent disabled:opacity-40"
+          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-brand disabled:opacity-40"
         >
           Pause
         </button>
         <button
           onClick={() => replayerRef.current?.play(0)}
           disabled={!ready}
-          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-accent disabled:opacity-40"
+          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-brand disabled:opacity-40"
         >
           Restart
         </button>

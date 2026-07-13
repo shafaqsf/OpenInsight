@@ -19,7 +19,7 @@ export default async function SessionPage({
 
   return (
     <div className="space-y-6">
-      <Link href="/dashboard/sessions" className="text-sm text-muted hover:text-fg">
+      <Link href="/dashboard/sessions" className="text-sm text-dim hover:text-fg">
         ← Sessions
       </Link>
       <SessionDetail session={session} events={events} bugs={bugs} />

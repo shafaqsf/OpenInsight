@@ -21,10 +21,10 @@ export function SidebarNav() {
           <Link
             key={it.href}
             href={it.href}
-            className={`rounded-lg px-3 py-2 text-sm transition-colors ${
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
               active
-                ? "bg-panel-2 text-fg"
-                : "text-muted hover:bg-panel-2 hover:text-fg"
+                ? "bg-brand-soft text-brand"
+                : "text-dim hover:bg-panel-2 hover:text-fg"
             }`}
           >
             {it.label}

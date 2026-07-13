@@ -6,7 +6,7 @@ export function CopyField({ value, label }: { value: string; label?: string }) {
   return (
     <div>
       {label && (
-        <div className="mb-1.5 text-xs uppercase tracking-wider text-muted">
+        <div className="mb-1.5 text-xs uppercase tracking-wider text-dim">
           {label}
         </div>
       )}
@@ -22,7 +22,7 @@ export function CopyField({ value, label }: { value: string; label?: string }) {
               setTimeout(() => setCopied(false), 1400);
             });
           }}
-          className="border-l border-line px-3 text-xs font-medium text-muted transition-colors hover:bg-panel-2 hover:text-fg"
+          className="border-l border-line px-3 text-xs font-medium text-dim transition-colors hover:bg-panel-2 hover:text-fg"
         >
           {copied ? "Copied" : "Copy"}
         </button>

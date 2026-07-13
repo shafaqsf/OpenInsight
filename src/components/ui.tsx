@@ -1,5 +1,6 @@
 import type { Severity } from "@/lib/analysis/types";
 import { severityMeta } from "@/lib/severity";
+import { Badge } from "@/components/ui/badge";
 
 export function Panel({
   children,
@@ -20,12 +21,13 @@ export function Panel({
 export function SeverityBadge({ severity }: { severity: Severity }) {
   const m = severityMeta[severity];
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-line bg-panel-2 px-2.5 py-0.5 text-xs font-medium ${m.color}`}
+    <Badge
+      variant="outline"
+      className={`gap-1.5 border-line bg-panel-2 font-medium ${m.color}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
       {m.label}
-    </span>
+    </Badge>
   );
 }
 
@@ -70,7 +72,7 @@ export function StatTile({
 }) {
   return (
     <Panel className="p-5">
-      <div className="text-xs uppercase tracking-wider text-muted">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-dim">{label}</div>
       <div
         className={`mt-2 font-display text-3xl font-semibold ${accent ?? "text-fg"}`}
       >
@@ -94,7 +96,7 @@ export function PageHead({
     <div className="flex items-start justify-between gap-4">
       <div>
         <h1 className="font-display text-2xl font-semibold">{title}</h1>
-        {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-dim">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -103,7 +105,7 @@ export function PageHead({
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+    <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
       {children}
     </div>
   );
@@ -120,7 +122,7 @@ export function EmptyState({
     <Panel className="p-10 text-center">
       <div className="mx-auto mb-3 h-2 w-16 rounded-full bg-line" />
       <div className="font-display text-lg text-fg">{title}</div>
-      {children && <div className="mt-1 text-sm text-muted">{children}</div>}
+      {children && <div className="mt-1 text-sm text-dim">{children}</div>}
     </Panel>
   );
 }

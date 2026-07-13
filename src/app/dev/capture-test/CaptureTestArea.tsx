@@ -42,14 +42,14 @@ export function CaptureTestArea({
               setMutated((n) => n + 1);
               note("Clicked the working button (DOM changed → clean click)");
             }}
-            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-accent"
+            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-brand"
           >
             Working button (mutates: {mutated})
           </button>
 
           <button
             onClick={() => note("Clicked the dead button (nothing changes)")}
-            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-accent"
+            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-brand"
           >
             Dead click demo — does nothing
           </button>
@@ -59,7 +59,7 @@ export function CaptureTestArea({
               note("Fired console.error — should trigger console-error issue");
               console.error("Simulated bug: TypeError in checkout flow");
             }}
-            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-accent"
+            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-brand"
           >
             Trigger console error
           </button>
@@ -69,7 +69,7 @@ export function CaptureTestArea({
               note("Calling /api/dev/boom (500) — should trigger network-error issue");
               fetch("/api/dev/boom", { method: "POST" }).catch(() => {});
             }}
-            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-accent"
+            className="rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm hover:border-brand"
           >
             Trigger failed request (500)
           </button>
@@ -83,7 +83,7 @@ export function CaptureTestArea({
 
       <Panel className="p-6">
         <Eyebrow>Local activity log</Eyebrow>
-        <div className="mt-3 space-y-1 font-mono text-xs text-muted">
+        <div className="mt-3 space-y-1 font-mono text-xs text-dim">
           {log.length === 0 && <p className="text-faint">Nothing yet.</p>}
           {log.map((l, i) => (
             <div key={i}>{l}</div>

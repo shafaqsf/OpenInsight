@@ -33,12 +33,12 @@ export default async function BugsPage() {
                       {issueKindLabel[b.kind] ?? b.kind}
                     </span>
                     {b.source === "ai" && (
-                      <span className="rounded border border-accent-soft px-1.5 py-0.5 font-mono text-[10px] uppercase text-accent">
+                      <span className="rounded border border-brand-soft px-1.5 py-0.5 font-mono text-[10px] uppercase text-brand">
                         AI
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-xs text-muted">{b.detail}</div>
+                  <div className="mt-0.5 truncate font-mono text-xs text-dim">{b.detail}</div>
                 </div>
                 <span className="shrink-0 text-xs text-faint">{timeAgo(b.created_at)}</span>
               </Link>

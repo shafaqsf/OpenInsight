@@ -1,22 +1,36 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* OpenInsight brand tokens — "Vibrant SaaS": light bg, one bold accent,
+   severity ramp kept semantically stable across the redesign. */
 @theme {
-  --color-ink: #0b0d12;
-  --color-panel: #141821;
-  --color-panel-2: #1a1f2b;
-  --color-line: #232a36;
-  --color-line-soft: #1c222e;
-  --color-fg: #e6eaf2;
-  --color-muted: #8a93a6;
-  --color-faint: #5b6472;
+  --color-ink: #f7f8fb;
+  --color-panel: #ffffff;
+  --color-panel-2: #f1f3f8;
+  --color-line: #e4e7ef;
+  --color-line-soft: #edeff5;
+  --color-fg: #14151c;
+  /* Named "dim" (not "muted") — shadcn's own --muted/--muted-foreground
+     roles use that name for a pale background tint, not text color; reusing
+     "muted" here caused the same silent-override collision as accent/brand. */
+  --color-dim: #6b7080;
+  --color-faint: #9297a6;
 
-  --color-accent: #6e8bff;
-  --color-accent-soft: #2b3358;
+  /* Named "brand" (not "accent") to avoid colliding with shadcn's own
+     --accent semantic role (a subtle hover tint, mapped below) — both would
+     otherwise compile to the same --color-accent CSS variable and silently
+     overwrite each other. */
+  --color-brand: #5b5bf6;
+  --color-brand-soft: #ecebfe;
+  --color-brand-fg: #ffffff;
 
-  --color-sev-high: #ff5c7a;
-  --color-sev-medium: #f5a524;
-  --color-sev-low: #5bc0be;
-  --color-sev-none: #4a5468;
+  --color-sev-high: #e0344c;
+  --color-sev-medium: #c17d0a;
+  --color-sev-low: #0f8a86;
+  --color-sev-none: #9297a6;
 
   --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -26,7 +40,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -39,8 +53,8 @@ body {
 /* subtle instrument-grid backdrop */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 15, 20, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 15, 20, 0.035) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -52,4 +66,95 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .oi-live { animation: none; }
+}
+
+/* shadcn/ui semantic tokens — mapped onto the OpenInsight brand tokens above
+   so shadcn components (Dialog, Command, Select, ...) inherit our palette
+   instead of shadcn's default grayscale. */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-ink);
+  --foreground: var(--color-fg);
+  --card: var(--color-panel);
+  --card-foreground: var(--color-fg);
+  --popover: var(--color-panel);
+  --popover-foreground: var(--color-fg);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-brand-fg);
+  --secondary: var(--color-panel-2);
+  --secondary-foreground: var(--color-fg);
+  --muted: var(--color-panel-2);
+  --muted-foreground: var(--color-dim);
+  --accent: var(--color-brand-soft);
+  --accent-foreground: var(--color-brand);
+  --destructive: var(--color-sev-high);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-brand);
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-sev-low);
+  --chart-3: var(--color-sev-medium);
+  --chart-4: var(--color-sev-high);
+  --chart-5: var(--color-faint);
+  --sidebar: var(--color-panel);
+  --sidebar-foreground: var(--color-fg);
+  --sidebar-primary: var(--color-brand);
+  --sidebar-primary-foreground: var(--color-brand-fg);
+  --sidebar-accent: var(--color-brand-soft);
+  --sidebar-accent-foreground: var(--color-brand);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-brand);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

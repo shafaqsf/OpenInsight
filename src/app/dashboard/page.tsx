@@ -25,7 +25,7 @@ export default async function OverviewPage() {
       <div>
         <PageHead title="Overview" subtitle="Live signal from your product." />
         <EmptyState title="No projects yet">
-          <Link href="/dashboard/projects" className="text-accent">
+          <Link href="/dashboard/projects" className="text-brand">
             Create a project
           </Link>{" "}
           and drop in the snippet to start recording.
@@ -55,18 +55,18 @@ export default async function OverviewPage() {
           <Eyebrow>Issue breakdown</Eyebrow>
           <div className="mt-4 space-y-3">
             {Object.keys(byKind).length === 0 && (
-              <p className="text-sm text-muted">No issues detected yet.</p>
+              <p className="text-sm text-dim">No issues detected yet.</p>
             )}
             {Object.entries(byKind)
               .sort((a, b) => b[1] - a[1])
               .map(([kind, n]) => (
                 <div key={kind} className="flex items-center gap-3">
-                  <div className="w-28 shrink-0 text-sm text-muted">
+                  <div className="w-28 shrink-0 text-sm text-dim">
                     {issueKindLabel[kind] ?? kind}
                   </div>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-line">
                     <div
-                      className="h-full rounded-full bg-accent"
+                      className="h-full rounded-full bg-brand"
                       style={{ width: `${(n / maxKind) * 100}%` }}
                     />
                   </div>
@@ -91,7 +91,7 @@ export default async function OverviewPage() {
                 <span className="shrink-0 text-xs text-faint">{timeAgo(b.created_at)}</span>
               </Link>
             ))}
-            {bugs.length === 0 && <p className="py-2 text-sm text-muted">Nothing yet — clean run.</p>}
+            {bugs.length === 0 && <p className="py-2 text-sm text-dim">Nothing yet — clean run.</p>}
           </div>
         </Panel>
       </div>
@@ -99,7 +99,7 @@ export default async function OverviewPage() {
       <Panel className="p-5">
         <div className="mb-4 flex items-center justify-between">
           <Eyebrow>Recent sessions</Eyebrow>
-          <Link href="/dashboard/sessions" className="text-xs text-muted hover:text-fg">
+          <Link href="/dashboard/sessions" className="text-xs text-dim hover:text-fg">
             View all →
           </Link>
         </div>
@@ -111,7 +111,7 @@ export default async function OverviewPage() {
               className="flex items-center gap-4 py-3 hover:opacity-80"
             >
               <SeveritySpark severity={s.severity} count={s.event_count} />
-              <span className="font-mono text-sm text-muted">{s.id.slice(0, 8)}</span>
+              <span className="font-mono text-sm text-dim">{s.id.slice(0, 8)}</span>
               <span className="flex-1 truncate text-xs text-faint">
                 {s.visitor_id ?? "anonymous"} · {s.event_count} events
               </span>
@@ -122,7 +122,7 @@ export default async function OverviewPage() {
             </Link>
           ))}
           {sessions.length === 0 && (
-            <p className="py-2 text-sm text-muted">Waiting for the first session…</p>
+            <p className="py-2 text-sm text-dim">Waiting for the first session…</p>
           )}
         </div>
       </Panel>
