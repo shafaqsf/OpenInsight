@@ -16,9 +16,13 @@
   var ENDPOINT =
     (script && script.getAttribute("data-endpoint")) ||
     new URL(script.src).origin;
+  // Self-hosted from our own /public: some CDNs (e.g. jsDelivr) serve the
+  // .cjs extension as MIME type "application/node", which browsers refuse
+  // to execute as a <script src>. Serving our own copy with a .js extension
+  // sidesteps that and keeps the recorder working on any customer's site.
   var RRWEB_SRC =
     (script && script.getAttribute("data-rrweb")) ||
-    "https://cdn.jsdelivr.net/npm/rrweb@2/dist/rrweb.umd.min.cjs";
+    ENDPOINT.replace(/\/$/, "") + "/vendor/rrweb.min.js";
 
   if (!PROJECT_KEY) {
     console.warn("[OpenInsight] missing data-project-key; recorder disabled");
