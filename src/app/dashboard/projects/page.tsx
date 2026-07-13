@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getProjects } from "@/lib/data";
 import { PageHead, Panel, Eyebrow, EmptyState } from "@/components/ui";
 import { InstallSnippet } from "@/components/InstallSnippet";
@@ -35,6 +36,12 @@ export default async function ProjectsPage() {
             <Panel key={p.id} className="p-5">
               <div className="mb-4 flex items-center justify-between">
                 <div className="font-display text-lg font-semibold">{p.name}</div>
+                <Link
+                  href={`/dashboard/projects/${p.id}/settings`}
+                  className="text-sm text-dim hover:text-fg"
+                >
+                  Settings →
+                </Link>
               </div>
               <InstallSnippet projectKey={p.project_key} />
             </Panel>

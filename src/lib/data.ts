@@ -19,6 +19,8 @@ export interface SessionRow {
   severity: Severity;
 }
 
+export type BugStatus = "open" | "investigating" | "resolved" | "ignored";
+
 export interface BugRow {
   id: string;
   session_id: string;
@@ -30,6 +32,7 @@ export interface BugRow {
   timestamp_ms: number;
   count: number;
   source: string;
+  status: BugStatus;
   created_at: string;
 }
 
@@ -40,6 +43,16 @@ export async function getProjects(): Promise<ProjectRow[]> {
     .select("id,name,project_key,created_at")
     .order("created_at", { ascending: true });
   return data ?? [];
+}
+
+export async function getProject(id: string): Promise<ProjectRow | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("projects")
+    .select("id,name,project_key,created_at")
+    .eq("id", id)
+    .maybeSingle();
+  return (data as ProjectRow) ?? null;
 }
 
 export async function getSessions(limit = 100): Promise<SessionRow[]> {
@@ -76,7 +89,10 @@ export async function getSessionEvents(id: string): Promise<unknown[]> {
   return (data ?? []).map((r) => (r as { payload: unknown }).payload);
 }
 
-export async function getBugs(sessionId?: string): Promise<BugRow[]> {
+export async function getBugs(
+  sessionId?: string,
+  status?: BugStatus,
+): Promise<BugRow[]> {
   const supabase = await createClient();
   let q = supabase
     .from("bug_reports")
@@ -84,6 +100,29 @@ export async function getBugs(sessionId?: string): Promise<BugRow[]> {
     .order("created_at", { ascending: false })
     .limit(200);
   if (sessionId) q = q.eq("session_id", sessionId);
+  if (status) q = q.eq("status", status);
+  const { data } = await q;
+  return (data as BugRow[]) ?? [];
+}
+
+/** Full-text-ish search over bug title/detail, used by the chat copilot and global search. */
+export async function searchBugs(opts: {
+  query?: string;
+  severity?: Exclude<Severity, "none">;
+  status?: BugStatus;
+  projectId?: string;
+  limit?: number;
+}): Promise<BugRow[]> {
+  const supabase = await createClient();
+  let q = supabase
+    .from("bug_reports")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(opts.limit ?? 50);
+  if (opts.query) q = q.or(`title.ilike.%${opts.query}%,detail.ilike.%${opts.query}%`);
+  if (opts.severity) q = q.eq("severity", opts.severity);
+  if (opts.status) q = q.eq("status", opts.status);
+  if (opts.projectId) q = q.eq("project_id", opts.projectId);
   const { data } = await q;
   return (data as BugRow[]) ?? [];
 }

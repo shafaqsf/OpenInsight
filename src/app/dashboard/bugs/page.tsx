@@ -1,50 +1,61 @@
 import Link from "next/link";
 import { getBugs } from "@/lib/data";
-import { PageHead, Panel, SeverityBadge, EmptyState, Eyebrow } from "@/components/ui";
-import { issueKindLabel } from "@/lib/severity";
-import { timeAgo } from "@/lib/format";
+import type { BugStatus } from "@/lib/data";
+import { PageHead, EmptyState } from "@/components/ui";
+import { BugsTable } from "./BugsTable";
 
-export default async function BugsPage() {
-  const bugs = await getBugs();
+const FILTERS: { label: string; value: BugStatus | undefined }[] = [
+  { label: "All", value: undefined },
+  { label: "Open", value: "open" },
+  { label: "Investigating", value: "investigating" },
+  { label: "Resolved", value: "resolved" },
+  { label: "Ignored", value: "ignored" },
+];
+
+export default async function BugsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
+  const { status } = await searchParams;
+  const activeStatus = FILTERS.some((f) => f.value === status)
+    ? (status as BugStatus | undefined)
+    : undefined;
+
+  const bugs = await getBugs(undefined, activeStatus);
 
   return (
     <div className="space-y-6">
       <PageHead title="Bugs" subtitle="Everything the analyzer flagged across sessions." />
+
+      <div className="flex gap-1 border-b border-line">
+        {FILTERS.map((f) => {
+          const active = f.value === activeStatus;
+          const href = f.value ? `/dashboard/bugs?status=${f.value}` : "/dashboard/bugs";
+          return (
+            <Link
+              key={f.label}
+              href={href}
+              className={`border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+                active
+                  ? "border-brand text-brand"
+                  : "border-transparent text-dim hover:text-fg"
+              }`}
+            >
+              {f.label}
+            </Link>
+          );
+        })}
+      </div>
+
       {bugs.length === 0 ? (
-        <EmptyState title="No bugs detected">
-          When OpenInsight spots an error, failed request, or frustration signal, it lands here.
+        <EmptyState title="No bugs here">
+          {activeStatus
+            ? `Nothing with status "${activeStatus}" right now.`
+            : "When OpenInsight spots an error, failed request, or frustration signal, it lands here."}
         </EmptyState>
       ) : (
-        <Panel>
-          <div className="divide-y divide-line-soft">
-            {bugs.map((b) => (
-              <Link
-                key={b.id}
-                href={`/dashboard/sessions/${b.session_id}`}
-                className="flex items-start gap-4 px-5 py-4 transition-colors hover:bg-panel-2"
-              >
-                <div className="w-24 shrink-0">
-                  <SeverityBadge severity={b.severity} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium">{b.title}</span>
-                    <span className="rounded border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-[10px] uppercase text-faint">
-                      {issueKindLabel[b.kind] ?? b.kind}
-                    </span>
-                    {b.source === "ai" && (
-                      <span className="rounded border border-brand-soft px-1.5 py-0.5 font-mono text-[10px] uppercase text-brand">
-                        AI
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-0.5 truncate font-mono text-xs text-dim">{b.detail}</div>
-                </div>
-                <span className="shrink-0 text-xs text-faint">{timeAgo(b.created_at)}</span>
-              </Link>
-            ))}
-          </div>
-        </Panel>
+        <BugsTable bugs={bugs} />
       )}
     </div>
   );

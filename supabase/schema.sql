@@ -63,6 +63,13 @@ create table if not exists public.bug_reports (
 create index if not exists bug_reports_project_idx on public.bug_reports (project_id);
 create index if not exists bug_reports_session_idx on public.bug_reports (session_id);
 
+-- status workflow (open -> investigating -> resolved/ignored). Added via
+-- ALTER so this file stays idempotent whether bug_reports already exists.
+alter table public.bug_reports
+  add column if not exists status text not null default 'open'
+    check (status in ('open','investigating','resolved','ignored'));
+create index if not exists bug_reports_status_idx on public.bug_reports (status);
+
 -- ---------------------------------------------------------------------------
 -- Row Level Security
 -- ---------------------------------------------------------------------------
