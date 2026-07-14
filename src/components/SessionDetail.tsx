@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { SessionReplayer } from "@/components/SessionReplayer";
 import { Panel, SeverityBadge, Eyebrow, SeveritySpark } from "@/components/ui";
 import { issueKindLabel, severityMeta } from "@/lib/severity";
@@ -20,20 +21,26 @@ export function SessionDetail({
 }) {
   const [seekTo, setSeekTo] = useState<number | null>(null);
   const [pending, startTransition] = useTransition();
-  const [aiMessage, setAiMessage] = useState<string | null>(null);
   const router = useRouter();
 
   function analyze() {
-    setAiMessage(null);
     startTransition(async () => {
       const res = await runAiAnalysis(session.id);
       if (res.ok) {
-        setAiMessage(
-          res.count ? `Found ${res.count} AI issue(s).` : "No new issues found.",
-        );
+        if (res.count) {
+          toast.success(`Found ${res.count} AI issue${res.count === 1 ? "" : "s"}`, {
+            description: "Added to this session’s detected issues.",
+          });
+        } else {
+          toast.info("No new issues found", {
+            description: "The copilot reviewed this session and flagged nothing.",
+          });
+        }
         router.refresh();
       } else {
-        setAiMessage(res.error ?? "Analysis failed.");
+        toast.error("Couldn’t analyze this session", {
+          description: res.error ?? "Something went wrong. Please try again.",
+        });
       }
     });
   }
@@ -72,9 +79,6 @@ export function SessionDetail({
               {pending ? "Analyzing…" : "Analyze with AI"}
             </button>
           </div>
-          {aiMessage && (
-            <p className="mt-2 text-xs text-dim">{aiMessage}</p>
-          )}
           <div className="mt-4 space-y-2">
             {bugs.length === 0 && (
               <p className="text-sm text-dim">Clean session — nothing flagged.</p>

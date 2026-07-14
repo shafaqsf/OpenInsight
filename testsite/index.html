@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme Shop — OpenInsight test site</title>
+
+    <!-- OpenInsight recorder: captures this page's session into the app on :3000 -->
+    <script
+      src="http://localhost:3000/record.js"
+      data-project-key="be207676b48f45cb7f30945fcbb63154"
+      data-endpoint="http://localhost:3000"
+    ></script>
+
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --panel: #131a22;
+        --panel2: #1b232d;
+        --line: #263140;
+        --fg: #e6edf3;
+        --dim: #9fb0c0;
+        --brand: #5b9dff;
+        --brand-soft: #16324f;
+        --danger: #ff6b6b;
+        --ok: #4ade80;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.5;
+      }
+      header {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--panel);
+      }
+      header .logo {
+        width: 30px; height: 30px; border-radius: 8px;
+        background: var(--brand-soft); color: var(--brand);
+        display: grid; place-items: center; font-weight: 700;
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 28px 24px 80px; }
+      h1 { font-size: 20px; margin: 0; }
+      h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 32px 0 12px; }
+      p.lead { color: var(--dim); margin: 4px 0 0; font-size: 13px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 16px;
+      }
+      .card h3 { margin: 0 0 4px; font-size: 14px; }
+      .card small { color: var(--dim); display: block; margin-bottom: 12px; min-height: 32px; }
+      button {
+        font: inherit; cursor: pointer; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--panel2); color: var(--fg);
+        padding: 9px 14px; transition: border-color .15s, background .15s;
+      }
+      button:hover { border-color: var(--brand); }
+      button.primary { background: var(--brand); border-color: var(--brand); color: #04101f; font-weight: 600; }
+      button.danger { color: var(--danger); }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      input, select {
+        font: inherit; background: var(--panel2); color: var(--fg);
+        border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; width: 100%;
+      }
+      label { font-size: 12px; color: var(--dim); display: block; margin-bottom: 4px; }
+      .field { margin-bottom: 12px; }
+      ul#todo { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+      ul#todo li { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; }
+      #log {
+        margin-top: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+        background: #05080c; border: 1px solid var(--line); border-radius: 10px;
+        padding: 12px; height: 160px; overflow: auto; white-space: pre-wrap; color: var(--dim);
+      }
+      .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+      .status { font-size: 12px; margin-top: 8px; min-height: 16px; }
+      .status.ok { color: var(--ok); }
+      .status.err { color: var(--danger); }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">A</div>
+      <div>
+        <h1>Acme Shop</h1>
+        <p class="lead">A throwaway storefront wired to the OpenInsight recorder — every click here becomes a recorded session.</p>
+      </div>
+      <span class="pill" style="margin-left:auto" id="recStatus">recorder loading…</span>
+    </header>
+
+    <main>
+      <h2>1 · Errors (→ console-error, high)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Console error</h3>
+          <small>Logs an error via <code>console.error</code>.</small>
+          <button onclick="logConsoleError()">Log console error</button>
+        </div>
+        <div class="card">
+          <h3>Uncaught exception</h3>
+          <small>Throws so <code>window.onerror</code> fires.</small>
+          <button onclick="throwUncaught()">Throw error</button>
+        </div>
+        <div class="card">
+          <h3>Unhandled rejection</h3>
+          <small>Rejects a promise with no catch.</small>
+          <button onclick="rejectPromise()">Reject promise</button>
+        </div>
+      </div>
+
+      <h2>2 · Network (→ network-error, high)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Failing request</h3>
+          <small>POSTs to the app's <code>/api/dev/boom</code> (HTTP 500).</small>
+          <button class="danger" onclick="failingRequest()">Send failing request</button>
+          <div class="status" id="netStatus"></div>
+        </div>
+        <div class="card">
+          <h3>Successful request</h3>
+          <small>Fetches this page again (HTTP 200) — normal traffic.</small>
+          <button onclick="okRequest()">Send OK request</button>
+        </div>
+      </div>
+
+      <h2>3 · Interaction friction (→ rage-click / dead-click)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Unresponsive button</h3>
+          <small>Does nothing on click. Click it 3× fast for a rage-click; a single click is a dead-click.</small>
+          <button id="brokenBtn">Complete purchase</button>
+        </div>
+        <div class="card">
+          <h3>Working counter</h3>
+          <small>Mutates the DOM, so clicks here are healthy.</small>
+          <button id="counterBtn">Clicked <span id="count">0</span>×</button>
+        </div>
+      </div>
+
+      <h2>4 · A realistic flow (for the AI analyzer)</h2>
+      <div class="card">
+        <h3>Checkout</h3>
+        <small>Fill this in and "Pay". The Pay button silently fails — the kind of friction the AI pass is meant to catch.</small>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="card">Card number</label>
+          <input id="card" inputmode="numeric" placeholder="4242 4242 4242 4242" />
+        </div>
+        <div class="row">
+          <button class="primary" id="payBtn">Pay $49.00</button>
+          <button onclick="addTodo()">Add to cart</button>
+        </div>
+        <div class="status" id="payStatus"></div>
+        <ul id="todo"></ul>
+      </div>
+
+      <h2>5 · One-click messy session</h2>
+      <div class="card">
+        <h3>Run scripted scenario</h3>
+        <small>Fires a sequence of the above (errors, a failed request, rage clicks) to populate a session quickly.</small>
+        <button class="primary" onclick="runScenario()">Run messy session</button>
+      </div>
+
+      <div id="log"></div>
+    </main>
+
+    <script>
+      var ENDPOINT = "http://localhost:3000";
+      var logEl = document.getElementById("log");
+      function log(msg) {
+        var t = new Date().toLocaleTimeString();
+        logEl.textContent += "[" + t + "] " + msg + "\n";
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      // Reflect whether the recorder booted (rrweb attaches window.rrweb).
+      var tries = 0;
+      var poll = setInterval(function () {
+        tries++;
+        if (window.rrweb) {
+          document.getElementById("recStatus").textContent = "recording ●";
+          document.getElementById("recStatus").style.color = "var(--ok)";
+          log("recorder active — interactions are being captured.");
+          clearInterval(poll);
+        } else if (tries > 40) {
+          document.getElementById("recStatus").textContent = "recorder not loaded";
+          log("recorder did not load — is the app running on :3000?");
+          clearInterval(poll);
+        }
+      }, 250);
+
+      // 1 · errors
+      function logConsoleError() {
+        console.error("Checkout failed: payment token missing (test)");
+        log("console.error fired");
+      }
+      function throwUncaught() {
+        setTimeout(function () {
+          throw new Error("Simulated uncaught TypeError in cart widget");
+        }, 0);
+        log("uncaught error thrown");
+      }
+      function rejectPromise() {
+        Promise.reject(new Error("Simulated unhandled rejection: inventory sync"));
+        log("promise rejected with no handler");
+      }
+
+      // 2 · network
+      function failingRequest() {
+        var s = document.getElementById("netStatus");
+        s.className = "status";
+        s.textContent = "sending…";
+        fetch(ENDPOINT + "/api/dev/boom", { method: "POST" })
+          .then(function (r) {
+            s.className = "status err";
+            s.textContent = "server responded " + r.status;
+            log("failing request → HTTP " + r.status);
+          })
+          .catch(function () {
+            s.className = "status err";
+            s.textContent = "request failed (network error)";
+            log("failing request → network error (captured as status 0)");
+          });
+      }
+      function okRequest() {
+        fetch(window.location.href).then(function (r) {
+          log("ok request → HTTP " + r.status);
+        });
+      }
+
+      // 3 · interaction
+      document.getElementById("brokenBtn").addEventListener("click", function () {
+        log("clicked unresponsive button (no DOM change)");
+      });
+      var count = 0;
+      document.getElementById("counterBtn").addEventListener("click", function () {
+        count++;
+        document.getElementById("count").textContent = count;
+      });
+
+      // 4 · checkout flow
+      document.getElementById("payBtn").addEventListener("click", function () {
+        var s = document.getElementById("payStatus");
+        // Deliberately does nothing useful — no confirmation, no navigation.
+        s.className = "status err";
+        s.textContent = "";
+        console.error("Payment attempt failed silently (no gateway response)");
+        log("Pay clicked — silent failure");
+      });
+      function addTodo() {
+        var ul = document.getElementById("todo");
+        var li = document.createElement("li");
+        li.innerHTML = "<span>Acme Widget</span><span>$49.00</span>";
+        ul.appendChild(li);
+        log("item added to cart");
+      }
+
+      // 5 · scripted messy session
+      function runScenario() {
+        log("— running scripted messy session —");
+        var broken = document.getElementById("brokenBtn");
+        logConsoleError();
+        setTimeout(failingRequest, 400);
+        setTimeout(function () {
+          // rage clicks: 5 rapid clicks on the same unresponsive control
+          for (var i = 0; i < 5; i++) broken.click();
+          log("rage-clicked the unresponsive button 5×");
+        }, 900);
+        setTimeout(rejectPromise, 1400);
+        setTimeout(function () {
+          log("scenario done — wait ~5s for the batch to flush, then check the dashboard.");
+        }, 1800);
+      }
+    </script>
+  </body>
+</html>

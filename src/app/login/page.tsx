@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -23,27 +24,26 @@ function LoginInner() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setError(null);
-    setNotice(null);
     const supabase = createClient();
 
     if (mode === "signup") {
       const { error } = await supabase.auth.signUp({ email, password });
-      if (error) setError(error.message);
-      else setNotice("Check your email to confirm, then sign in.");
+      if (error) toast.error("Couldn’t create your account", { description: error.message });
+      else
+        toast.success("Almost there", {
+          description: "Check your email to confirm, then sign in.",
+        });
     } else {
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-      if (error) setError(error.message);
+      if (error) toast.error("Couldn’t sign in", { description: error.message });
       else {
         router.push(next);
         router.refresh();
@@ -90,9 +90,6 @@ function LoginInner() {
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-brand"
             />
-
-            {error && <p className="text-sm text-sev-high">{error}</p>}
-            {notice && <p className="text-sm text-sev-low">{notice}</p>}
 
             <button
               type="submit"

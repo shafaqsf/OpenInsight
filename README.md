@@ -58,10 +58,11 @@ rrweb · OpenRouter (optional AI) · Vitest
 
 ### 1. Create a Supabase project
 
-Create a project at [supabase.com](https://supabase.com), then run
-[`supabase/schema.sql`](supabase/schema.sql) in the SQL editor. It creates the
+Create a project at [supabase.com](https://supabase.com), then apply the
+numbered migrations in [`supabase/migrations/`](supabase/migrations) in order
+(paste each into the SQL editor, or run `supabase db push`). They create the
 `projects`, `sessions`, `events`, `bug_reports`, and `chats` / `chat_messages`
-tables with owner-scoped RLS policies.
+tables with owner-scoped RLS policies, and are idempotent (safe to re-run).
 
 ### 2. Configure environment
 
