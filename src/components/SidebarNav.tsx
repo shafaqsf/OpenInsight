@@ -7,6 +7,7 @@ const items = [
   { href: "/dashboard/sessions", label: "Sessions" },
   { href: "/dashboard/bugs", label: "Bugs" },
   { href: "/dashboard/projects", label: "Projects" },
+  { href: "/dashboard/chat", label: "Copilot" },
 ];
 
 export function SidebarNav() {
