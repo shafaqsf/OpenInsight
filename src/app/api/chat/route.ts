@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     system: COPILOT_SYSTEM_PROMPT,
     tools: buildChatTools(),
     stopWhen: stepCountIs(5),
-    messages: convertToModelMessages(messages),
+    messages: await convertToModelMessages(messages),
   });
 
   return result.toUIMessageStreamResponse({

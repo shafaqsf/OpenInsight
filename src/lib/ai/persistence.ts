@@ -1,4 +1,5 @@
 import type { UIMessage } from "ai";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** A row destined for the `chat_messages` table. */
 export interface ChatMessageInsert {
@@ -8,20 +9,33 @@ export interface ChatMessageInsert {
 }
 
 /**
- * Minimal shape of the supabase query builder we depend on. Kept narrow so the
- * persistence helpers stay trivially unit-testable with a fake (see the tests),
- * while the real RLS-scoped `createClient()` satisfies it in production.
+ * The RLS-scoped supabase client from `@/lib/supabase/server`. Typed loosely as
+ * the base client so these helpers stay trivially unit-testable with a fake
+ * (the tests pass a minimal chained stub) while the real client satisfies it.
  */
-interface QueryBuilder {
-  select: (columns?: string) => QueryBuilder;
-  eq: (column: string, value: unknown) => QueryBuilder;
-  maybeSingle: () => Promise<{ data: { id: string } | null }>;
-  single: () => Promise<{ data: { id: string } | null }>;
-  insert: (rows: unknown) => QueryBuilder;
-  update: (row: unknown) => QueryBuilder;
+type Db = SupabaseClient;
+
+/** A persisted `chat_messages` row (subset we need to rehydrate the UI). */
+export interface PersistedMessage {
+  id: number | string;
+  role: string;
+  parts: unknown;
 }
-interface Db {
-  from: (table: string) => QueryBuilder;
+
+/**
+ * Rehydrate persisted rows into AI SDK UI messages to seed `useChat`. The
+ * stored `parts` are already UIMessage parts; the numeric row id is stringified
+ * (UIMessage ids are strings).
+ */
+export function rowsToUIMessages(rows: PersistedMessage[]): UIMessage[] {
+  return rows.map(
+    (r) =>
+      ({
+        id: String(r.id),
+        role: r.role,
+        parts: (r.parts ?? []) as UIMessage["parts"],
+      }) as UIMessage,
+  );
 }
 
 const TITLE_MAX = 80;

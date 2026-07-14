@@ -4,6 +4,7 @@ import {
   deriveChatTitle,
   ensureChat,
   persistTurn,
+  rowsToUIMessages,
 } from "./persistence";
 import type { UIMessage } from "ai";
 
@@ -69,6 +70,19 @@ describe("deriveChatTitle", () => {
   });
   it("falls back for empty input", () => {
     expect(deriveChatTitle("")).toBe("New chat");
+  });
+});
+
+describe("rowsToUIMessages", () => {
+  it("rehydrates persisted rows into UI messages with string ids", () => {
+    const out = rowsToUIMessages([
+      { id: 7, role: "user", parts: [{ type: "text", text: "hi" }] },
+      { id: 8, role: "assistant", parts: null },
+    ]);
+    expect(out).toEqual([
+      { id: "7", role: "user", parts: [{ type: "text", text: "hi" }] },
+      { id: "8", role: "assistant", parts: [] },
+    ]);
   });
 });
 
