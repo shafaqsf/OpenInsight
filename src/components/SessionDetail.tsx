@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { SessionReplayer } from "@/components/SessionReplayer";
 import { Panel, SeverityBadge, Eyebrow, SeveritySpark } from "@/components/ui";
 import { issueKindLabel, severityMeta } from "@/lib/severity";
 import { formatDuration } from "@/lib/format";
 import type { BugRow, SessionRow } from "@/lib/data";
+import { runAiAnalysis } from "@/app/dashboard/sessions/[id]/actions";
 
 export function SessionDetail({
   session,
@@ -17,6 +19,24 @@ export function SessionDetail({
   bugs: BugRow[];
 }) {
   const [seekTo, setSeekTo] = useState<number | null>(null);
+  const [pending, startTransition] = useTransition();
+  const [aiMessage, setAiMessage] = useState<string | null>(null);
+  const router = useRouter();
+
+  function analyze() {
+    setAiMessage(null);
+    startTransition(async () => {
+      const res = await runAiAnalysis(session.id);
+      if (res.ok) {
+        setAiMessage(
+          res.count ? `Found ${res.count} AI issue(s).` : "No new issues found.",
+        );
+        router.refresh();
+      } else {
+        setAiMessage(res.error ?? "Analysis failed.");
+      }
+    });
+  }
 
   return (
     <div>
@@ -42,7 +62,19 @@ export function SessionDetail({
         </Panel>
 
         <Panel className="p-5">
-          <Eyebrow>Detected issues</Eyebrow>
+          <div className="flex items-center justify-between gap-2">
+            <Eyebrow>Detected issues</Eyebrow>
+            <button
+              onClick={analyze}
+              disabled={pending}
+              className="rounded-lg border border-line bg-panel-2 px-2.5 py-1 text-xs font-medium text-brand transition-colors hover:border-brand disabled:opacity-50"
+            >
+              {pending ? "Analyzing…" : "Analyze with AI"}
+            </button>
+          </div>
+          {aiMessage && (
+            <p className="mt-2 text-xs text-dim">{aiMessage}</p>
+          )}
           <div className="mt-4 space-y-2">
             {bugs.length === 0 && (
               <p className="text-sm text-dim">Clean session — nothing flagged.</p>
@@ -56,6 +88,11 @@ export function SessionDetail({
                 <div className="flex items-center gap-2">
                   <span className={`h-1.5 w-1.5 rounded-full ${severityMeta[b.severity].dot}`} />
                   <span className="text-sm font-medium">{b.title}</span>
+                  {b.source === "ai" && (
+                    <span className="rounded bg-brand-soft px-1.5 py-0.5 font-mono text-[9px] uppercase text-brand">
+                      AI
+                    </span>
+                  )}
                   <span className="ml-auto font-mono text-[10px] uppercase text-faint">
                     {issueKindLabel[b.kind] ?? b.kind}
                   </span>
