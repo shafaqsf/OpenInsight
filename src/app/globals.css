@@ -4,43 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* OpenInsight brand tokens — "Vibrant SaaS": light bg, one bold accent,
-   severity ramp kept semantically stable across the redesign. */
+/* OpenInsight brand tokens — "Peacock Dark": a calm near-black canvas with a
+   single true-turquoise accent and warm off-white type, inspired by the
+   Perplexity console. The severity ramp stays semantically stable, retuned
+   for legibility on dark. */
 @theme {
-  --color-ink: #f7f8fb;
-  --color-panel: #ffffff;
-  --color-panel-2: #f1f3f8;
-  --color-line: #e4e7ef;
-  --color-line-soft: #edeff5;
-  --color-fg: #14151c;
+  --color-ink: #191a1a;         /* app canvas */
+  --color-panel: #202323;       /* cards, composer, sidebar surfaces */
+  --color-panel-2: #2a2d2d;     /* inputs, hover, pills */
+  --color-line: #313535;        /* hairline borders */
+  --color-line-soft: #272a2a;   /* faint dividers */
+  --color-fg: #f3f3ee;          /* primary text (warm off-white) */
   /* Named "dim" (not "muted") — shadcn's own --muted/--muted-foreground
-     roles use that name for a pale background tint, not text color; reusing
-     "muted" here caused the same silent-override collision as accent/brand. */
-  --color-dim: #6b7080;
-  --color-faint: #9297a6;
+     roles use that name for a pale background tint, not text color. */
+  --color-dim: #a4a8a4;
+  --color-faint: #71756f;
 
   /* Named "brand" (not "accent") to avoid colliding with shadcn's own
-     --accent semantic role (a subtle hover tint, mapped below) — both would
-     otherwise compile to the same --color-accent CSS variable and silently
-     overwrite each other. */
-  --color-brand: #5b5bf6;
-  --color-brand-soft: #ecebfe;
-  --color-brand-fg: #ffffff;
+     --accent semantic role (a subtle hover tint, mapped below). */
+  --color-brand: #20b8cd;       /* true turquoise */
+  --color-brand-soft: #13363c;  /* dark teal tint for chips/logos */
+  --color-brand-fg: #04181b;    /* dark ink for text on the turquoise fill */
 
-  --color-sev-high: #e0344c;
-  --color-sev-medium: #c17d0a;
-  --color-sev-low: #0f8a86;
-  --color-sev-none: #9297a6;
+  --color-sev-high: #f0736e;
+  --color-sev-medium: #e3a64c;
+  --color-sev-low: #3ec8a5;
+  --color-sev-none: #71756f;
 
   --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, monospace;
 
-  --radius: 12px;
+  --radius: 14px;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -50,11 +49,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* subtle instrument-grid backdrop */
+/* subtle grid backdrop, tuned for the dark canvas */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 15, 20, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 15, 20, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 

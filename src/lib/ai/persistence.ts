@@ -86,8 +86,15 @@ export async function ensureChat(
   };
   if (chatId) insert.id = chatId;
 
-  const { data } = await db.from("chats").insert(insert).select("id").single();
-  return data!.id;
+  const { data, error } = await db
+    .from("chats")
+    .insert(insert)
+    .select("id")
+    .single();
+  if (error || !data) {
+    throw new Error(`ensureChat insert failed: ${error?.message ?? "no row returned"}`);
+  }
+  return data.id;
 }
 
 /**

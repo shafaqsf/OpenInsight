@@ -9,7 +9,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 import {
   AlertDialog,
@@ -139,7 +138,9 @@ export function BugsTable({ bugs }: { bugs: BugRow[] }) {
               }
             >
               <SelectTrigger size="sm" className="w-36 shrink-0">
-                <SelectValue />
+                {/* Controlled Select: render the current label directly rather
+                    than relying on Base UI's Select.Value resolution. */}
+                <span>{STATUS_LABEL[b.status]}</span>
               </SelectTrigger>
               <SelectContent>
                 {(Object.keys(STATUS_LABEL) as BugStatus[]).map((s) => (

@@ -28,7 +28,7 @@ export default function RootLayout({
           hydrates; that's not a real server/client mismatch. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
+        <Toaster theme="dark" richColors closeButton position="top-center" />
       </body>
     </html>
   );

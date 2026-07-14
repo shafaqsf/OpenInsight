@@ -19,21 +19,24 @@ export default async function DashboardLayout({
   return (
     <div className="flex min-h-screen">
       <CommandPalette />
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-line bg-panel md:flex">
-        <div className="flex items-center gap-2 px-5 py-5 font-display text-lg font-semibold">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-soft text-brand">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-panel md:flex">
+        <div className="flex items-center gap-2.5 px-5 py-5 font-display text-[17px] font-semibold tracking-tight">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-brand-fg text-sm">
             ◎
           </span>
           OpenInsight
         </div>
         <SearchTrigger />
         <SidebarNav />
-        <div className="mt-auto border-t border-line p-4">
-          <div className="truncate text-xs text-faint" title={user.email ?? ""}>
+        <div className="mt-auto border-t border-line-soft p-4">
+          <div
+            className="truncate text-xs text-faint"
+            title={user.email ?? ""}
+          >
             {user.email}
           </div>
           <form action="/auth/signout" method="post">
-            <button className="mt-2 text-xs text-dim hover:text-fg">
+            <button className="mt-2 text-xs text-dim transition-colors hover:text-fg">
               Sign out
             </button>
           </form>
@@ -41,7 +44,7 @@ export default async function DashboardLayout({
       </aside>
 
       <main className="min-w-0 flex-1">
-        <div className="mx-auto max-w-6xl px-6 py-8">{children}</div>
+        <div className="mx-auto max-w-6xl px-6 py-10">{children}</div>
       </main>
     </div>
   );
