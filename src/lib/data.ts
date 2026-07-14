@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Severity } from "@/lib/analysis/types";
+import { buildIlikeOr } from "@/lib/search/ilikeFilter";
 
 export interface ProjectRow {
   id: string;
@@ -201,7 +202,7 @@ export async function searchBugs(opts: {
     .select("*")
     .order("created_at", { ascending: false })
     .limit(opts.limit ?? 50);
-  if (opts.query) q = q.or(`title.ilike.%${opts.query}%,detail.ilike.%${opts.query}%`);
+  if (opts.query) q = q.or(buildIlikeOr(["title", "detail"], opts.query));
   if (opts.severity) q = q.eq("severity", opts.severity);
   if (opts.status) q = q.eq("status", opts.status);
   if (opts.projectId) q = q.eq("project_id", opts.projectId);
